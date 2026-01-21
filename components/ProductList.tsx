@@ -9,7 +9,28 @@ interface ProductListProps {
   getAverageRating: (id: string, baseline: number) => number;
   comparisonIds: string[];
   onToggleCompare: (id: string) => void;
+  isLoading?: boolean;
 }
+
+const SkeletonCard = () => (
+  <div className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm animate-pulse flex flex-col">
+    <div className="aspect-square bg-gray-200" />
+    <div className="p-6 flex-1 flex flex-col gap-4">
+      <div className="flex justify-between items-start">
+        <div className="h-6 bg-gray-200 rounded-md w-2/3" />
+        <div className="h-6 bg-gray-200 rounded-md w-12" />
+      </div>
+      <div className="space-y-2">
+        <div className="h-3 bg-gray-100 rounded w-full" />
+        <div className="h-3 bg-gray-100 rounded w-5/6" />
+      </div>
+      <div className="mt-auto flex items-center justify-between">
+        <div className="h-8 bg-gray-200 rounded-lg w-20" />
+        <div className="h-10 bg-gray-200 rounded-xl w-28" />
+      </div>
+    </div>
+  </div>
+);
 
 const ProductList: React.FC<ProductListProps> = ({ 
   products, 
@@ -17,8 +38,19 @@ const ProductList: React.FC<ProductListProps> = ({
   onViewDetails, 
   getAverageRating,
   comparisonIds,
-  onToggleCompare
+  onToggleCompare,
+  isLoading = false
 }) => {
+  if (isLoading) {
+    return (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <SkeletonCard key={i} />
+        ))}
+      </div>
+    );
+  }
+
   if (products.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-gray-400">

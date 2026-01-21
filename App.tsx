@@ -51,6 +51,10 @@ const App: React.FC = () => {
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   
+  // Loading States
+  const [isInitialLoading, setIsInitialLoading] = useState(true);
+  const [isAiProcessing, setIsAiProcessing] = useState(false);
+
   // Comparison State
   const [comparisonIds, setComparisonIds] = useState<string[]>([]);
   const [isComparisonModalOpen, setIsComparisonModalOpen] = useState(false);
@@ -64,6 +68,14 @@ const App: React.FC = () => {
     minRating: 0,
     searchQuery: ''
   });
+
+  // Simulated Hydration/Fetching Delay
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsInitialLoading(false);
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, []);
 
   // Save to localStorage on change
   useEffect(() => localStorage.setItem('products', JSON.stringify(products)), [products]);
@@ -213,6 +225,7 @@ const App: React.FC = () => {
               setFilters={setFilters} 
               categories={categories}
               products={products}
+              onAiLoadingChange={setIsAiProcessing}
             />
             <div className="flex-1 relative">
               <ProductList 
@@ -222,13 +235,16 @@ const App: React.FC = () => {
                 getAverageRating={getAverageRating}
                 comparisonIds={comparisonIds}
                 onToggleCompare={toggleComparison}
+                isLoading={isInitialLoading || isAiProcessing}
               />
               
-              <RecentlyViewed 
-                products={products.filter(p => recentlyViewedIds.includes(p.id))}
-                onViewProduct={handleViewProduct}
-                onClear={clearRecentlyViewed}
-              />
+              {!isInitialLoading && !isAiProcessing && (
+                <RecentlyViewed 
+                  products={products.filter(p => recentlyViewedIds.includes(p.id))}
+                  onViewProduct={handleViewProduct}
+                  onClear={clearRecentlyViewed}
+                />
+              )}
             </div>
           </>
         )}
