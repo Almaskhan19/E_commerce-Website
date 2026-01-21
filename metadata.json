@@ -1,0 +1,8 @@
+{
+  "name": "Copy of Lumina Luxe E-Commerce",
+  "description": "A high-end, AI-powered e-commerce platform with dynamic filtering, shopping cart, admin dashboard, and AI-driven product recommendations.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
